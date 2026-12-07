@@ -171,7 +171,7 @@ jobs:
           command -v convert >/dev/null || command -v magick >/dev/null || { echo "ImageMagick not available"; exit 1; }
           command -v psql >/dev/null || { echo "psql not available"; exit 1; }
       - name: Skip Duplicate Actions
-        uses: fkirc/skip-duplicate-actions@v5.3.2
+        uses: fkirc/skip-duplicate-actions@v5.3.3
         with:
           concurrent_skipping: "same_content"
           cancel_others: "true"
