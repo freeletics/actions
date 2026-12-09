@@ -46,6 +46,11 @@ on:
         required: false
         type: string
         default: "Dockerfile"
+      BUILD_ARGS:
+        required: false
+        description: "Docker build args, one `NAME=value` per line, passed to the image build (not to QA, whose workflow takes none). freeletics-web-astro passes the live image as `PREV_IMAGE` to carry its hashed assets over (PE-48861)."
+        type: string
+        default: ""
       deployment_type:
         required: false
         description: "Used to identify if a deployment was triggered manually or on PR merge"
@@ -196,6 +201,7 @@ jobs:
       ARTIFACTS_NAME: "public"
       ARTIFACTS_COMPRESSED: true
       DOCKERFILE: "${{ inputs.DOCKERFILE }}"
+      BUILD_ARGS: "${{ inputs.BUILD_ARGS }}"
       AWS_REGION: "eu-west-1"
       AWS_ACCOUNT_ID: "524690225562"
     secrets: inherit
@@ -214,6 +220,7 @@ jobs:
       ARTIFACTS_NAME: "public"
       ARTIFACTS_COMPRESSED: true
       DOCKERFILE: "${{ inputs.DOCKERFILE }}"
+      BUILD_ARGS: "${{ inputs.BUILD_ARGS }}"
       AWS_REGION: "eu-west-1"
       AWS_ACCOUNT_ID: "524690225562"
     secrets: inherit
@@ -232,6 +239,7 @@ jobs:
       ARTIFACTS_NAME: "public"
       ARTIFACTS_COMPRESSED: true
       DOCKERFILE: "${{ inputs.DOCKERFILE }}"
+      BUILD_ARGS: "${{ inputs.BUILD_ARGS }}"
       AWS_REGION: "eu-west-1"
       AWS_ACCOUNT_ID: "524690225562"
     secrets: inherit
